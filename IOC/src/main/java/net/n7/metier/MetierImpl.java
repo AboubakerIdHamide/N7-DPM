@@ -1,8 +1,14 @@
 package net.n7.metier;
 
 import net.n7.dao.IDao;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
 
+@Component("MetierImpl")
 public class MetierImpl implements IMetier {
+    @Autowired
+    @Qualifier("DaoImpl")
     private IDao  dao; // couplage faible
 
     public MetierImpl(IDao dao){

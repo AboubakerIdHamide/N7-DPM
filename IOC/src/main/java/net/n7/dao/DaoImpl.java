@@ -1,5 +1,8 @@
 package net.n7.dao;
 
+import org.springframework.stereotype.Component;
+
+@Component("DaoImpl")
 public class DaoImpl implements IDao{
 
     @Override
