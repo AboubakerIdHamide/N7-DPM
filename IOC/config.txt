@@ -1,0 +1,2 @@
+net.n7.dao.DaoImpl
+net.n7.metier.MetierImpl

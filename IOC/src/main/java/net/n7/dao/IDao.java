@@ -1,5 +1,5 @@
 package net.n7.dao;
 
 public interface IDao {
-    double getDat();
+    double getData();
 }

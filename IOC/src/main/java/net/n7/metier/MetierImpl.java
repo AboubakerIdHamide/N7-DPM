@@ -12,9 +12,9 @@ public class MetierImpl implements IMetier {
     public MetierImpl(){
     }
 
-    @java.lang.Override
+    @Override
     public double calcul() {
-        double t= dao.getDat();
+        double t= dao.getData();
         return t * 180;
     }
 
