@@ -1,65 +1,45 @@
-<!-- Partie 1: Structure Angular de base avec Bootstrap -->
+<!-- Partie 2: Navigation avec Router -->
 
-<div class="container mt-4">
-  <!-- Section En-tête -->
-  <div class="card mb-4">
-    <div class="card-header bg-primary text-white">
-      <h1 class="mb-0">
-        <i class="bi bi-code-square me-2"></i>
-        {{ title }}
-      </h1>
-    </div>
-    <div class="card-body">
-      <p class="lead">{{ description }}</p>
-      <p class="text-muted">
-        <i class="bi bi-clock me-1"></i>
-        {{ getGreeting() }}! Aujourd'hui c'est le {{ currentDate.toLocaleDateString('fr-FR') }}
-      </p>
+<!-- Barre de Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/home">
+      <i class="bi bi-code-square me-2"></i>
+      {{ title }}
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active">
+            <i class="bi bi-house me-1"></i>
+            Accueil
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active">
+            <i class="bi bi-box-seam me-1"></i>
+            Produits
+          </a>
+        </li>
+      </ul>
     </div>
   </div>
+</nav>
 
-  <!-- Section Concepts Clés -->
-  <div class="row">
-    <div class="col-md-4 mb-3">
-      <div class="card h-100">
-        <div class="card-body text-center">
-          <i class="bi bi-file-code text-primary" style="font-size: 3rem;"></i>
-          <h5 class="card-title mt-3">Composants</h5>
-          <p class="card-text">Blocs de construction des apps Angular (TS + HTML + CSS)</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 mb-3">
-      <div class="card h-100">
-        <div class="card-body text-center">
-          <i class="bi bi-arrow-left-right text-success" style="font-size: 3rem;"></i>
-          <h5 class="card-title mt-3">Data Binding</h5>
-          <p class="card-text">Liaison entre le modèle (TS) et la vue (HTML)</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 mb-3">
-      <div class="card h-100">
-        <div class="card-body text-center">
-          <i class="bi bi-gear text-warning" style="font-size: 3rem;"></i>
-          <h5 class="card-title mt-3">Services</h5>
-          <p class="card-text">Couche logique métier avec injection de dépendances</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Info Structure du Projet -->
-  <div class="alert alert-info mt-3">
-    <h5><i class="bi bi-info-circle me-2"></i>Structure du Projet</h5>
-    <ul class="mb-0">
-      <li><code>src/app/app.component.ts</code> - Logique du composant (Modèle)</li>
-      <li><code>src/app/app.component.html</code> - Template du composant (Vue)</li>
-      <li><code>src/app/app.component.css</code> - Styles du composant</li>
-      <li><code>src/styles.css</code> - Styles globaux (Bootstrap importé ici)</li>
-    </ul>
-  </div>
-</div>
-
-<!-- Router outlet pour la navigation future -->
+<!-- Contenu Principal (Router Outlet) -->
 <router-outlet />
+
+<!-- Pied de page -->
+<footer class="bg-light text-center py-3 mt-5">
+  <div class="container">
+    <p class="text-muted mb-0">
+      <i class="bi bi-heart-fill text-danger me-1"></i>
+      Angular 19 - ENSET {{ currentYear }}
+    </p>
+  </div>
+</footer>

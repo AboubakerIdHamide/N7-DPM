@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <!-- Section Hero -->
+  <div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+      <h1 class="display-5 fw-bold">
+        <i class="bi bi-house-heart me-2 text-primary"></i>
+        {{ title }}
+      </h1>
+      <p class="col-md-8 fs-4 text-muted">{{ description }}</p>
+      <button class="btn btn-primary btn-lg" type="button">
+        <i class="bi bi-arrow-right-circle me-2"></i>
+        Commencer
+      </button>
+    </div>
+  </div>
+
+  <!-- Section Fonctionnalités -->
+  <h3 class="mb-4">
+    <i class="bi bi-stars me-2"></i>
+    Nos Fonctionnalités
+  </h3>
+
+  <div class="row">
+    @for (feature of features; track feature.title) {
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center border-0 shadow-sm">
+          <div class="card-body">
+            <i class="bi {{ feature.icon }} text-primary" style="font-size: 3rem;"></i>
+            <h5 class="card-title mt-3">{{ feature.title }}</h5>
+            <p class="card-text text-muted">{{ feature.desc }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
