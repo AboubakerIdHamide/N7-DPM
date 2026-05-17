@@ -8,6 +8,6 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'Application Angular ENSET';
+  title = 'ENSET App';
   currentYear = new Date().getFullYear();
 }

@@ -5,5 +5,5 @@ import { ProductsComponent } from './products/products.component';
 export const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'products', component: ProductsComponent },
-  { path: '', redirectTo: '/home', pathMatch: 'full' }  // Route par défaut
+  { path: '', redirectTo: '/home', pathMatch: 'full' }
 ];

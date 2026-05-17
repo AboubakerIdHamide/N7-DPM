@@ -1,29 +1,21 @@
-<!-- Partie 2: Navigation avec Router -->
-
-<!-- Barre de Navigation -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
   <div class="container">
     <a class="navbar-brand" routerLink="/home">
-      <i class="bi bi-code-square me-2"></i>
-      {{ title }}
+      <i class="bi bi-code-square me-2"></i>{{ title }}
     </a>
-
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
-
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
           <a class="nav-link" routerLink="/home" routerLinkActive="active">
-            <i class="bi bi-house me-1"></i>
-            Accueil
+            <i class="bi bi-house me-1"></i>Accueil
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/products" routerLinkActive="active">
-            <i class="bi bi-box-seam me-1"></i>
-            Produits
+            <i class="bi bi-box-seam me-1"></i>Produits
           </a>
         </li>
       </ul>
@@ -31,15 +23,8 @@
   </div>
 </nav>
 
-<!-- Contenu Principal (Router Outlet) -->
 <router-outlet />
 
-<!-- Pied de page -->
 <footer class="bg-light text-center py-3 mt-5">
-  <div class="container">
-    <p class="text-muted mb-0">
-      <i class="bi bi-heart-fill text-danger me-1"></i>
-      Angular 19 - ENSET {{ currentYear }}
-    </p>
-  </div>
+  <p class="text-muted mb-0">Angular 19 - ENSET {{ currentYear }}</p>
 </footer>

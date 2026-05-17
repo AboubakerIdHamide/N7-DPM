@@ -1,4 +1,3 @@
-// Modèle Product - Interface TypeScript
 export interface Product {
   id: number;
   name: string;

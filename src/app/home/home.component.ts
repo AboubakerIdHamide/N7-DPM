@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
-  title = 'Bienvenue sur notre Application';
-  description = 'Application Angular 19 pour apprendre les concepts de base';
+  title = 'Bienvenue';
+  description = 'Application de gestion des produits avec Angular 19';
 
   features = [
     { icon: 'bi-lightning-charge', title: 'Rapide', desc: 'Performance optimisée' },

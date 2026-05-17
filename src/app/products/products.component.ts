@@ -11,68 +11,84 @@ import { ProductService } from '../services/product.service';
 })
 export class ProductsComponent implements OnInit {
   products: Product[] = [];
-  searchKeyword: string = '';
+  searchKeyword = '';
+  loading = false;
+  errorMessage = '';
+  newProduct = { name: '', price: 0, selected: false };
 
-  // Formulaire pour nouveau produit
-  newProduct = {
-    name: '',
-    price: 0,
-    selected: false
-  };
-
-  // Injection de dépendance via le constructeur
-  constructor(private productService: ProductService) {
-    console.log('ProductsComponent créé');
-  }
+  constructor(private productService: ProductService) {}
 
   ngOnInit(): void {
     this.loadProducts();
   }
 
-  // Charger les produits depuis le service
   loadProducts(): void {
-    this.products = this.productService.getAllProducts();
+    this.loading = true;
+    this.errorMessage = '';
+    this.productService.getAllProducts().subscribe({
+      next: (data) => {
+        this.products = data;
+        this.loading = false;
+      },
+      error: () => {
+        this.errorMessage = 'Erreur lors du chargement des produits';
+        this.loading = false;
+      }
+    });
   }
 
-  // Supprimer un produit
   handleDelete(product: Product): void {
-    if (confirm(`Voulez-vous vraiment supprimer "${product.name}"?`)) {
-      this.productService.deleteProduct(product.id);
-      this.loadProducts();
+    if (confirm(`Supprimer "${product.name}"?`)) {
+      this.productService.deleteProduct(product.id).subscribe({
+        next: () => this.loadProducts(),
+        error: () => this.errorMessage = 'Erreur lors de la suppression'
+      });
     }
   }
 
-  // Basculer la sélection
   toggleSelect(product: Product): void {
-    this.productService.toggleProductSelection(product.id);
+    this.productService.toggleProductSelection(product.id).subscribe();
   }
 
-  // Ajouter un nouveau produit
   handleAddProduct(): void {
     if (this.newProduct.name && this.newProduct.price > 0) {
-      this.productService.addProduct(this.newProduct);
-      // Réinitialiser le formulaire
-      this.newProduct = { name: '', price: 0, selected: false };
-      this.loadProducts();
+      this.productService.addProduct(this.newProduct).subscribe({
+        next: () => {
+          this.newProduct = { name: '', price: 0, selected: false };
+          this.loadProducts();
+        },
+        error: () => this.errorMessage = 'Erreur lors de l\'ajout'
+      });
     }
   }
 
-  // Rechercher des produits
   handleSearch(): void {
     if (this.searchKeyword.trim()) {
-      this.products = this.productService.searchProducts(this.searchKeyword);
+      this.productService.searchProducts(this.searchKeyword).subscribe({
+        next: (data) => {
+          this.products = data.filter(p =>
+            p.name.toLowerCase().includes(this.searchKeyword.toLowerCase())
+          );
+        }
+      });
     } else {
       this.loadProducts();
     }
   }
 
-  // Compter les produits sélectionnés
   getSelectedCount(): number {
     return this.products.filter(p => p.selected).length;
   }
 
-  // Calculer le total des prix
   getTotalPrice(): number {
     return this.products.reduce((sum, p) => sum + p.price, 0);
+  }
+
+  getServiceMode(): string {
+    return this.productService.getMode();
+  }
+
+  getApiUrl(): string {
+    return this.productService.getApiUrl();
   }
 }
