@@ -1,0 +1,47 @@
+# Dépendances
+/node_modules/
+
+# Build et compilation
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+
+# Fichiers de cache
+.angular/
+.sass-cache/
+connect.lock
+coverage/
+
+# Fichiers IDE
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# Logs
+npm-debug.log
+yarn-error.log
+*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Fichiers d'environnement (si vous avez des secrets)
+.env
+.env.local
+.env.*.local
+
+# Tests
+/coverage/
+/.nyc_output/
+
+# Fichiers temporaires
+*.tmp
+*.temp
